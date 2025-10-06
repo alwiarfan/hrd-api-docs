@@ -1,0 +1,191 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>HRD API – Dokumentasi</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://unpkg.com/swagger-ui-dist/swagger-ui.css" rel="stylesheet" />
+
+  <style>
+    /* Konsistensi ukuran gambar */
+    img {
+      width: 700px;        /* sesuaikan lebar sesuai tampilan yang kamu mau */
+      height: auto;        /* otomatis menjaga proporsi */
+      display: block;      /* biar sejajar rapi */
+      margin: 10px auto;   /* tengah dan beri jarak antar gambar */
+      border-radius: 8px;  /* opsional, biar halus sudutnya */
+      box-shadow: 0 0 5px rgba(0,0,0,0.1); /* opsional */
+    }
+
+    /* Sedikit rapikan teks dan layout */
+    body {
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+      margin: 40px;
+      background-color: #fafafa;
+    }
+
+    h2, h3, h4 {
+      color: #333;
+    }
+
+    hr {
+      margin: 40px 0;
+    }
+  </style>
+</head>
+<body>
+  <h2>HRD API – Dokumentasi & Respon</h2>
+  <p>Halaman ini menampilkan spesifikasi <em>OpenAPI/Swagger</em> dan hasil respon JSON dari setiap endpoint API.</p>
+
+  <div id="swagger-ui"></div>
+
+  <hr>
+
+  <!-- ===== AUTH ===== -->
+   <h2>Contoh Respon JSON</h2>
+  <h3>AUTH</h3>
+
+  <h4>POST /api/Auth/login</h4>
+  <img src="images/auth/login.png" alt="Login sukses"><br>
+  <p>Respon JSON menunjukkan token autentikasi dan informasi pengguna yang berhasil login.</p><br>
+
+  <h4>POST /api/Auth/logout</h4>
+  <img src="images/auth/logout.png" alt="Logout sukses"><br>
+  <p>Respon JSON menunjukkan status berhasil keluar dari sistem dan token dinonaktifkan.</p><br>
+
+  <h4>GET /api/Auth/validate</h4>
+  <img src="images/auth/valid.png" alt="Validasi token"><br>
+  <p>Respon JSON menunjukkan hasil validasi token autentikasi (valid atau tidak sah).</p><br>
+
+  <h4>GET /api/Auth/me</h4>
+  <img src="images/auth/me.png" alt="Profil pengguna"><br>
+  <p>Respon JSON menampilkan data pengguna yang sedang login, termasuk peran dan ID akun.</p><br>
+
+  <hr>
+
+  <!-- ===== CUTI ===== -->
+  <h3>CUTI</h3>
+
+  <h4>GET /api/Cuti</h4>
+  <img src="images/cuti/daftar-cuti.png" alt="Daftar cuti"><br>
+  <p>Respon JSON menampilkan daftar pengajuan cuti karyawan dengan filter status tertentu.</p><br>
+
+  <h4>POST /api/Cuti</h4>
+  <img src="images/cuti/pengajuan-cuti.png" alt="Pengajuan cuti"><br>
+  <p>Respon JSON menunjukkan data cuti baru yang berhasil diajukan dengan status <em>Pending</em>.</p><br>
+
+  <h4>GET /api/Cuti/{id}</h4>
+  <img src="images/cuti/detail-cuti.png" alt="Detail cuti"><br>
+  <p>Respon JSON menampilkan informasi lengkap satu pengajuan cuti berdasarkan ID.</p><br>
+
+  <h4>PUT /api/Cuti/{id}</h4>
+  <img src="images/cuti/edit-cuti.png" alt="Edit cuti"><br>
+  <p>Respon JSON menunjukkan data cuti yang telah diperbarui, misalnya perubahan tanggal.</p><br>
+
+  <h4>PUT /api/Cuti/{id}/approve</h4>
+  <img src="images/cuti/cuti-setuju.png" alt="Persetujuan cuti"><br>
+  <p>Respon JSON menampilkan status cuti yang telah disetujui atau ditolak oleh HRD.</p><br>
+
+  <h4>GET /api/Cuti/stats</h4>
+  <img src="images/cuti/statistik-cuti.png" alt="Statistik cuti"><br>
+  <p>Respon JSON menyajikan data rekapitulasi cuti berdasarkan kategori dan status.</p><br>
+
+  <h4>GET /api/Cuti/my-leaves</h4>
+  <img src="images/cuti/riwayat.png" alt="Riwayat cuti"><br>
+  <p>Respon JSON berisi riwayat pengajuan cuti milik karyawan yang sedang login.</p><br>
+
+  <hr>
+
+  <!-- ===== KARYAWAN ===== -->
+  <h3>KARYAWAN</h3>
+
+  <h4>GET /api/Karyawan</h4>
+  <img src="images/karyawan/daftar-karyawan.png" alt="Daftar karyawan"><br>
+  <p>Respon JSON menampilkan daftar karyawan yang tersimpan dalam sistem.</p><br>
+
+  <h4>POST /api/Karyawan</h4>
+  <img src="images/karyawan/tambah-karyawan.png" alt="Tambah karyawan"><br>
+  <p>Respon JSON menunjukkan data karyawan baru yang berhasil ditambahkan.</p><br>
+
+  <h4>GET /api/Karyawan/{id}</h4>
+  <img src="images/karyawan/detail-karyawan.png" alt="Detail karyawan"><br>
+  <p>Respon JSON menampilkan detail karyawan berdasarkan ID yang dipilih.</p><br>
+
+  <h4>PUT /api/Karyawan/{id}</h4>
+  <img src="images/karyawan/update-karyawan.png" alt="Update karyawan"><br>
+  <p>Respon JSON menunjukkan pembaruan data seperti divisi, posisi, atau gaji.</p><br>
+
+  <h4>DELETE /api/Karyawan/{id}</h4>
+  <img src="images/karyawan/hapus-karyawan.png" alt="Hapus karyawan"><br>
+  <p>Respon JSON menampilkan status penghapusan data karyawan berhasil dilakukan.</p><br>
+
+  <h4>POST /api/Karyawan/{id}/activate</h4>
+  <img src="images/karyawan/aktivasi-karyawan.png" alt="Aktivasi karyawan"><br>
+  <p>Respon JSON menunjukkan perubahan status karyawan menjadi aktif.</p><br>
+
+  <hr>
+
+  <!-- ===== PRESENSI ===== -->
+  <h3>PRESENSI</h3>
+
+  <h4>POST /api/Presensi/clock-in</h4>
+  <img src="images/presensi/clockin.png" alt="Clock-in"><br>
+  <p>Respon JSON menunjukkan data presensi masuk yang berhasil dicatat.</p><br>
+
+  <h4>POST /api/Presensi/clock-out</h4>
+  <img src="images/presensi/clockout.png" alt="Clock-out"><br>
+  <p>Respon JSON menampilkan waktu keluar dan total jam kerja karyawan.</p><br>
+
+  <h4>POST /api/Presensi/manual</h4>
+  <img src="images/presensi/presensi-manual.png" alt="Presensi manual"><br>
+  <p>Respon JSON menunjukkan entri presensi manual yang dibuat oleh HRD.</p><br>
+
+  <h4>GET /api/Presensi</h4>
+  <img src="images/presensi/presensi.png" alt="Daftar presensi"><br>
+  <p>Respon JSON berisi daftar presensi dalam rentang waktu tertentu.</p><br>
+
+  <h4>GET /api/Presensi/my-attendance</h4>
+  <img src="images/presensi/riwayat-presensi.png" alt="Riwayat presensi"><br>
+  <p>Respon JSON menampilkan riwayat kehadiran karyawan yang sedang login.</p><br>
+
+  <h4>GET /api/Presensi/today-summary</h4>
+  <img src="images/presensi/ringkasan-presensi.png" alt="Ringkasan presensi"><br>
+  <p>Respon JSON memberikan ringkasan jumlah kehadiran dan ketidakhadiran.</p><br>
+
+  <hr>
+
+  <!-- ===== PAYROLL ===== -->
+  <h3>PAYROLL</h3>
+
+  <h4>POST /api/Payroll/generate</h4>
+  <img src="images/payroll/payroll.png" alt="Generate payroll"><br>
+  <p>Respon JSON menunjukkan daftar data payroll yang dihasilkan untuk periode tertentu.</p><br>
+
+  <h4>GET /api/Payroll/{bulan}/{tahun}</h4>
+  <img src="images/payroll/daftar-payroll.png" alt="Daftar payroll"><br>
+  <p>Respon JSON menampilkan daftar gaji seluruh karyawan pada bulan dan tahun tertentu.</p><br>
+
+  <h4>PUT /api/Payroll/{idGaji}</h4>
+  <img src="images/payroll/update-payroll.png" alt="Update payroll"><br>
+  <p>Respon JSON menunjukkan perubahan data gaji seperti tunjangan atau potongan.</p><br>
+
+  <h4>POST /api/Payroll/process-payment</h4>
+  <img src="images/payroll/pembayaran-berhasil.png" alt="Pembayaran berhasil"><br>
+  <p>Respon JSON menampilkan status pembayaran gaji berhasil diproses.</p><br>
+
+  <script src="https://unpkg.com/swagger-ui-dist/swagger-ui-bundle.js"></script>
+  <script>
+    window.onload = function () {
+      SwaggerUIBundle({
+        url: './openapi.json',
+        dom_id: '#swagger-ui',
+        deepLinking: true,
+        tryItOutEnabled: false,
+        supportedSubmitMethods: [], // benar-benar matikan Try it out
+        layout: 'BaseLayout'
+      });
+    };
+  </script>
+</body>
+</html>
